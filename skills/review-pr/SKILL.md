@@ -44,20 +44,46 @@ Open every review with exactly one verdict, on the first line:
 
 | Verdict | Means |
 | ------- | ----- |
-| **Approve** | Ready as is. You recommend the maintainer approve or merge it. |
-| **Minor changes** | Ready once small, clear fixes are made. No further design discussion needed. |
-| **Major changes** | Not ready. Something significant is wrong or missing and needs rework. |
+| **Approve** | No must-fixes. You recommend the maintainer approve or merge it. Suggestions, questions, and out-of-scope notes may still be listed. |
+| **Minor changes** | At least one must-fix; all are small and clear. No further design discussion needed. |
+| **Major changes** | At least one must-fix, and something significant is wrong or missing and needs rework. |
 | **Needs clarification** | You understand the item, but an unresolved decision prevents a recommendation. |
 
 The verdict is a recommendation; only the maintainer approves. Use **Needs clarification** when you have enough context to assess the item but an open decision blocks your call: post the review and name the decision the maintainer needs to make. If you can't assess the item at all, don't post a verdict; ask in chat and pause (see [Understand It First](#understand-it-first)).
+
+Pick the verdict in this order:
+
+1. Essential context missing → ask in chat and pause. Post nothing.
+2. An unresolved decision prevents a recommendation → **Needs clarification**, naming the decision.
+3. Otherwise the verdict follows the [must-fix list](#how-to-comment): none → **Approve**; at least one → **Minor changes** or **Major changes**.
+
+Finding nothing blocking is a valid result. Don't invent findings, or move a suggestion up to must fix, to have something to report.
 
 ## How to Comment
 
 - Attribute AI-authored review bodies, inline comments, and replies posted through a human account, following the identity and attribution rule in the installed `.agent-workflows/principles.md`. Each standalone comment should clearly identify the AI author; reuse an adequate existing attribution instead of adding a duplicate.
 - Point to a file and line (or a spec section), say what's wrong and why it matters. Suggest a fix when it's small.
-- Separate **must fix** (bugs, rule errors, missing tests, spec gaps) from **suggestions** (style, naming, optional refactors).
+- **Verify before posting.** Check each finding against the code or spec: read the code path, the test, or the cited rule. A finding you can't confirm goes under **Questions** (non-blocking), with what would settle it, unless its answer is essential to your recommendation (then use **Needs clarification**).
+- Sort findings into three buckets:
+  - **Must fix**: blocking. Each one names a location and carries evidence: either a **concrete failure** (the input or state, and the wrong outcome it leads to: a crash, a wrong result, data loss, a security hole, a required case that doesn't work), or the **specific requirement, acceptance criterion, or written project rule** it breaks, linked, with how it's broken. A failure can come from tracing the code or the spec; it doesn't need a running reproducer. Say what limits your evidence has (for example, "traced, not run"). **No evidence, no must-fix:** without it, the finding is a suggestion, however strongly you feel.
+  - **Suggestions**: non-blocking improvements: style, naming, optional refactors, craftsmanship that breaks no written convention. **Questions** go in a subsection here.
+  - **Out of scope**: an existing problem the change didn't cause or worsen and the requirements don't need, or an idea beyond the item's goal. A follow-up candidate, never blocking. A defect the change **introduces or worsens** is not out of scope, even outside the item's goal (a UI change that exposes another user's data through a changed endpoint breaks the Security check): it's a must-fix. So are scope violations and missing required tests, with the spec or project rule as the evidence.
 - Don't restate what the code does, and don't comment on what the linters already enforce.
-- After the verdict, give a one-line reason, then the must-fix list and the suggestions.
+- After the verdict, give a one-line reason, then the must fixes, the suggestions (with questions), and anything out of scope. Leave out empty sections. For example:
+
+  ```
+  Must fix
+  1. <file:line or spec section>: <what's wrong>.
+     Failure: given <input/state>, <what happens> instead of <expected>.
+     (or) Breaks: <requirement / criterion / rule, linked>, because <how>.
+     Evidence: <traced / ran / limits>
+  Suggestions
+  - <file:line>: <improvement>
+  Questions
+  - <what I couldn't confirm, and what would settle it>
+  Out of scope
+  - <note> (follow-up candidate)
+  ```
 
 ## Where the Review Goes
 
