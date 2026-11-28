@@ -16,6 +16,7 @@ Closes #
 
 <!-- Which tests were added, and which checks ran. Say so plainly if a check couldn't run. -->
 
+- [ ] Self-reviewed: each requirement traced through the code it touches; craftsmanship checked
 - [ ] The project's checks pass
 - [ ] Roadmap updated (if this checks off a roadmap item)
 

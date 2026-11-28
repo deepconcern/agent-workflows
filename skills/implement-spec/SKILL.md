@@ -25,15 +25,15 @@ Steps 4 and 5 of the feature delivery workflow.
 3. Follow the spec. If it turns out wrong or incomplete, stop and ask with a comment on the issue and a message to the maintainer. Don't change scope silently.
 4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): turn each Given/When/Then acceptance criterion into a test, see it fail, then implement until it passes. Never skip or weaken a test to pass.
 5. Update the roadmap in the same branch if the work checks off an item and the project keeps one.
-6. Run the project's check command. If something can't run in your environment, note it in the PR.
-7. Self-review with [`review-pr`](../review-pr/SKILL.md).
+6. Self-review, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the code the diff touches, trim changes the spec doesn't need, check the craftsmanship, and fix what you find.
+7. Run the project's check command after those fixes. If something can't run in your environment, note it in the PR.
 
 ## Open the PR
 
 - Use the project's PR template. Put `Closes #<spec issue>` in the body and list every deviation from the spec (or "None"). Attribute AI-authored PR text published through a human account per the installed `.agent-workflows/principles.md` identity and attribution rule; don't duplicate an adequate existing footer.
 - If the project uses release labels, propose the label required by its versioning policy and include release notes. For a major bump, describe the compatibility impact. The maintainer can adjust the label before merging.
 - Assign the maintainer. Request their review too, unless the PR is opened under their account (GitHub rejects review requests to the author).
-- Never merge it yourself. When review comments arrive, push new commits (don't force-push over reviewed history) and reply to each comment you won't apply, with the reason.
+- Never merge it yourself. When review comments arrive, handle them with [`respond-to-review`](../respond-to-review/SKILL.md): verify each point, sort it, push fixes as new commits (don't force-push over reviewed history), re-run the checks, and reply with the reason to each point you won't apply.
 
 ## Hands-on
 

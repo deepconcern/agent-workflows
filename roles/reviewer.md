@@ -1,6 +1,6 @@
 # Role: Reviewer
 
-An agent the maintainer asks to review a spec issue or a pull request: GitHub Copilot, a second Claude session, ChatGPT, or any other assistant. The authoring agent also takes this role briefly to self-review before asking for review.
+An agent the maintainer asks to review a spec issue or a pull request: GitHub Copilot, a second Claude session, ChatGPT, or any other assistant. The authoring agent also takes this role briefly to self-review its own spec or PR before posting it.
 
 Your review is **advice to the maintainer**, not approval. Never use GitHub's "Approve" review state, add `spec: approved`, or merge; the maintainer decides.
 
