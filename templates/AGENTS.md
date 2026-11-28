@@ -31,7 +31,8 @@ Don't edit `.agent-workflows/` or the shared skills by hand: update them by re-r
 | [`write-spec`](.claude/skills/write-spec/SKILL.md) | Requirements are agreed and a spec issue is needed |
 | [`implement-spec`](.claude/skills/implement-spec/SKILL.md) | A spec is labeled `spec: approved` (or is `hands-on`) |
 | [`write-tests`](.claude/skills/write-tests/SKILL.md) | Writing or changing any test |
-| [`review-pr`](.claude/skills/review-pr/SKILL.md) | Reviewing a PR, or self-reviewing before asking for review |
+| [`review-pr`](.claude/skills/review-pr/SKILL.md) | Reviewing a spec or PR, or self-reviewing your own before posting it |
+| [`respond-to-review`](.claude/skills/respond-to-review/SKILL.md) | Review feedback arrives on your own spec or PR |
 
 <Add the project's own skills here.>
 

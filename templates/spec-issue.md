@@ -52,3 +52,9 @@ Cover the happy path, the edge cases worth naming, and the errors a user can hit
 
 - [ ] Given …, when …, then …
 - [ ] The project's checks pass
+
+## Self-Review
+
+<!-- Tick before publishing: see the Self-Review section of the review-pr skill. -->
+
+- [ ] Self-reviewed: each requirement traced through the code it touches; craftsmanship checked

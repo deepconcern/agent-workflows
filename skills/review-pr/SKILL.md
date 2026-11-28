@@ -1,6 +1,6 @@
 ---
 name: review-pr
-description: Use when asked to review a pull request or a spec issue (as Copilot, another agent, or a chat assistant), or to self-review your own PR before asking the maintainer for review.
+description: Use when asked to review a pull request or a spec issue (as Copilot, another agent, or a chat assistant), or to self-review your own spec or PR before posting it.
 ---
 
 # Review a Spec or Pull Request
@@ -68,4 +68,16 @@ A request to review is permission to post the review. Once you have enough conte
 
 If you can't post (no repository access, read-only access, no way to leave a PR "Comment" review, or a confirmed submission failure), give the human the full review text in chat, verdict first, and say plainly that it has not been posted. If a submission's outcome is uncertain (a timeout, for example), check the thread when you can before saying it wasn't posted; if you can't verify it, say that in chat.
 
-**Self-review is the exception.** When you review your own PR before asking for review, fix what you find and don't post a verdict comment.
+**Self-review is the exception.** When you review your own spec or PR, fix what you find and don't post a verdict comment (see [Self-Review](#self-review)).
+
+## Self-Review
+
+The author runs this on its own work before posting it: on a spec draft before publishing the issue ([`write-spec`](../write-spec/SKILL.md)), and on a branch before opening the PR ([`implement-spec`](../implement-spec/SKILL.md)). The aim is to find what a reviewer would find, first.
+
+1. **Trace each requirement.** For every numbered requirement, follow it through the code it touches: call sites, data flow, error paths, and existing tests. Confirm the design (for a spec) or the diff (for a PR) handles it. For a spec, read the current code, not just the signatures and data shapes.
+2. **Trim scope creep, not agreed decisions.** Cut design elements, changes, or requirements you added yourself that the goal doesn't need, and move them to Out of Scope or a proposed follow-up. Never cut a requirement or decision the maintainer agreed to (in the requirements conversation or the approved spec) without asking. If it looks unnecessary, ask.
+3. **Check the craftsmanship.** Does it follow the project's existing patterns? Is it clear to the next reader? Does it add an anti-pattern or needless complexity? Keep these questions in mind while writing, not only at the end.
+4. **Run the rest of this checklist** ([What to Check](#what-to-check)) for the item type.
+5. **Fix what you find.** Don't post a verdict. For a PR, re-run the project's checks after any fix.
+
+When review feedback arrives later, handle it with [`respond-to-review`](../respond-to-review/SKILL.md).
