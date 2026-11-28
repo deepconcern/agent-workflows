@@ -9,7 +9,7 @@ Use this when review feedback arrives on a spec or PR you wrote, whether it come
 
 ## 1. Verify
 
-Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when you've seen the failure or the broken rule yourself, by tracing or by running it.
+Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when your own evidence (tracing the code, running it, or reading the cited rule) shows it holds. Only a must-fix also needs a concrete failure or a broken requirement or rule; a verified improvement where nothing breaks is a should-fix.
 
 ## 2. Sort
 
@@ -20,7 +20,7 @@ Put each point in exactly one bucket:
 | **Must-fix** | Verified, and it causes a concrete failure, breaks a requirement, or breaks a project rule. |
 | **Should-fix** | Verified, and it's a real improvement, but nothing breaks without it. |
 | **Disagree** | The claim is wrong or doesn't apply, and you have a concrete reason: code, spec, or doc, linked. |
-| **Out of scope** | Valid, but beyond the approved goal. |
+| **Out of scope** | Valid, but an existing problem the change didn't cause or worsen and the requirements don't need, or an idea beyond the approved goal. A defect the change **introduces or worsens** is never out of scope, even outside the goal (a UI change that breaks server-side authorization): it's a must-fix, subject to the approval boundary. |
 | **Unverified** | You can't establish whether it holds (for example, it depends on code or a service you can't inspect). Say what you checked and what would settle it, and ask. It is neither a disagreement nor a confirmed finding. |
 
 ## 3. Push Back Only With a Reason
@@ -35,7 +35,7 @@ Disagree only when verification gave you a concrete reason. Never push back for 
 - **Out of scope:** propose it as a follow-up issue. Don't grow the spec or PR.
 - **Unverified:** ask the reviewer or maintainer for what would settle it.
 
-For a PR, push fixes as new commits (don't force-push over reviewed history) and re-run the project's checks after applying them. For a spec, edit the issue body.
+For a PR, push fixes as new commits (don't force-push over reviewed history) and re-run the project's checks after applying them. Say plainly which checks couldn't run. For a spec, edit the issue body.
 
 ### The approval boundary
 
@@ -53,6 +53,7 @@ Post one short comment on the spec or PR, attributed per the identity and attrib
 Review response
 Must-fix (applied): 1. <point> (<commit or spec edit>)
 Must-fix (blocked, needs your decision): 2. <point>. <decision needed>
+Should-fix (blocked, needs your decision): <point>. <decision needed>
 Should-fix (your call): 3. <point> (<cost>)
 Should-fix (applied, one line, in scope): <point>
 Unverified: 4. <point>. <what I checked, what would settle it>
