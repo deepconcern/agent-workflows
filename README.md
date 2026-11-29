@@ -27,6 +27,10 @@ Everything here is plain Markdown, so any agent can follow it: Claude Code, GitH
 | [`review-pr`](skills/review-pr/SKILL.md) | Reviewing a spec or PR, or self-reviewing your own before posting it |
 | [`respond-to-review`](skills/respond-to-review/SKILL.md) | Review feedback arrives on your own spec or PR |
 
+## Context Lifecycle
+
+Agents preserve material decisions and progress in existing authorized project artifacts so phases can resume independently. At substantial boundaries they evaluate whether a fresh session would help and, if appropriate, recommend one with a continuation prompt and any approval prerequisite. Resets are optional; targeted retrieval never replaces verification or relaxes approval, quality or hands-on boundaries. Before a spec exists, a portable chat summary supports resumption. See [feature delivery](workflows/feature-delivery.md#context-lifecycle) for the full rules. No provider-specific session tools or additional context store are required.
+
 ## How a Project Adopts It
 
 The shared files say *how* to work. Each project's own `AGENTS.md` says *who* and *what*: the maintainer, the labels, the check command, the domain docs, and any local rules. Shared skills read those values from it, so they never need editing per project.

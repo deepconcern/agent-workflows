@@ -7,6 +7,10 @@ description: Use when review feedback arrives on your own spec or PR, to verify 
 
 Use this when review feedback arrives on a spec or PR you wrote, whether it comes from the maintainer, another agent, or a bot. A review is advice. Your job is to judge each point on its merits: not to accept it because a reviewer said it, and not to reject it without checking.
 
+## Initialize or Resume
+
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`, using the appropriate spec or PR review-response row. Resume from current artifacts, not stale session history. A spec review does not require a PR.
+
 ## 1. Verify
 
 Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when your own evidence (tracing the code, running it, or reading the cited rule) shows it holds. Only a must-fix also needs a concrete failure or a broken requirement or rule; a verified improvement where nothing breaks is a should-fix.

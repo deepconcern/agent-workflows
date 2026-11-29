@@ -2,7 +2,7 @@
 
 Tips for agents running in a sandboxed cloud container (such as Claude Code on the web) rather than on the maintainer's machine.
 
-- **Commit and push before you stop.** The container is reclaimed after the session; anything not pushed is lost.
+- **Commit and push authorized work before you stop.** Cloud containers may be reclaimed. Verify the remote working branch is recoverable. Never include unrelated user changes or secrets, push to the default branch or rewrite reviewed history. Follow the [context lifecycle](../workflows/feature-delivery.md#context-lifecycle) for safe handoff and preservation failures.
 - **Docker may need starting.** If integration tests need Docker and it isn't running, start the daemon (`dockerd &`) first.
 - **Tools may be missing.** Install pinned versions that match the repository (for example a code generator whose version appears in the generated file headers) rather than the latest.
 - **Prefer environment variables to `.env` files** for local services in the sandbox, and never commit either.

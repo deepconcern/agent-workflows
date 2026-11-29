@@ -25,6 +25,10 @@ Draft the whole issue before publishing anything. The first version on GitHub is
 5. **Create sub-issues** only if the breakdown needs more than one agent. Link them to the parent, which stays the spec of record.
 6. **Tell the maintainer** the spec is ready, with the link, and that you're waiting for approval.
 
+## Context boundary
+
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`. Make the published spec independently resumable. Any continuation prompt for implementation must remain conditional on maintainer approval.
+
 ## While Waiting
 
 - If the maintainer asks for changes, edit the issue body (the spec is a living document until approved) and summarize what changed in a comment.

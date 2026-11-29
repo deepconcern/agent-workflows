@@ -15,6 +15,10 @@ Step 1 of the feature delivery workflow (`.agent-workflows/workflows/feature-del
 4. **Keep it short.** Skip what the code, docs, or roadmap already answer. Five good questions beat fifteen.
 5. **Wait for answers.** Ask follow-ups if an answer opens a new question. Don't write the spec until the important questions are settled.
 
+## Interrupted or resumed requirements
+
+Follow the pre-spec handoff and resumption rules in the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`. Preserve answers in a portable chat summary; on resumption, ask only unresolved questions.
+
 ## Don't
 
 - Write code, create issues, or edit files during this step.

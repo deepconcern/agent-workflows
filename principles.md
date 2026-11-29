@@ -27,6 +27,11 @@ Every agent follows these, in every project. A project's `AGENTS.md` may add rul
 - Build what the approved spec says. If it turns out wrong or incomplete, stop and ask rather than quietly changing scope, and list every deviation in the PR.
 - Small, explicit requests from the maintainer ("rename this", "fix that typo") don't need a spec. When unsure whether something is small, ask.
 
+## Context lifecycle
+
+- Preserve material workflow state before stopping, transferring work or discarding context. Verify that it is recoverable before recommending a fresh session.
+- Follow the [context lifecycle](workflows/feature-delivery.md#context-lifecycle) for preservation, selective retrieval and resumption without weakening approval or quality gates.
+
 ## Quality
 
 - New behavior ships with tests, written first from the spec (see [`write-tests`](skills/write-tests/SKILL.md)).

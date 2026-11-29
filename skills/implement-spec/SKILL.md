@@ -12,6 +12,10 @@ Steps 4 and 5 of the feature delivery workflow.
 - The issue has the `spec: approved` label, or the maintainer commented "approved". If not, stop and ask.
 - If it's labeled `hands-on`, follow **Hands-on** below instead.
 
+## Initialize or Resume
+
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`, including its implementation and multi-agent guidance. Resume an existing recoverable branch instead of starting over.
+
 ## Plan the Agents
 
 - One agent is enough for most specs. Use more only when the task breakdown has independent slices.
@@ -20,7 +24,7 @@ Steps 4 and 5 of the feature delivery workflow.
 
 ## Implement
 
-1. Branch from the up-to-date default branch (for example `spec-<issue>-<short-name>`), unless you were given a branch.
+1. For new work, branch from the up-to-date default branch (for example `spec-<issue>-<short-name>`), unless you were given a branch. For in-progress work, verify and resume the authorized recoverable branch.
 2. Read the project's `AGENTS.md` (and any per-package `AGENTS.md` where you work) and the domain docs it lists. Use the project's own skills when they apply.
 3. Follow the spec. If it turns out wrong or incomplete, stop and ask with a comment on the issue and a message to the maintainer. Don't change scope silently.
 4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): turn each Given/When/Then acceptance criterion into a test, see it fail, then implement until it passes. Never skip or weaken a test to pass.
@@ -35,6 +39,10 @@ Steps 4 and 5 of the feature delivery workflow.
 - Assign the maintainer. Request their review too, unless the PR is opened under their account (GitHub rejects review requests to the author).
 - Never merge it yourself. When review comments arrive, handle them with [`respond-to-review`](../respond-to-review/SKILL.md): verify each point, sort it, push fixes as new commits (don't force-push over reviewed history), re-run the checks, and reply with the reason to each point you won't apply.
 
+## Stop, Transfer or Complete a Phase
+
+Follow the workflow's preservation, verification and boundary rules when stopping, transferring work, completing a slice or publishing the PR.
+
 ## Hands-on
 
 The maintainer writes the implementation. You may:
@@ -43,3 +51,5 @@ The maintainer writes the implementation. You may:
 - Post an implementation guide on the issue: files to touch, patterns to follow, pitfalls, and links to concepts worth learning.
 - Answer questions by explaining and pointing. Write implementation code only if the maintainer explicitly asks.
 - Review their PR with `review-pr` when asked.
+
+Follow the workflow's hands-on resumption rules for authorized supporting work. Resumption does not grant implementation authority.
