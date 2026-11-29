@@ -27,7 +27,7 @@ Draft the whole issue before publishing anything. The first version on GitHub is
 
 ## Context boundary
 
-Follow the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`. Initialize from agreed requirements and decisions, applicable instructions, relevant code and domain docs; retrieve missing material evidence as needed. Ensure the issue records the decisions, rationale, constraints, acceptance criteria and unresolved questions needed by independent reviewers and implementers. Verify publication and necessary state before recommending a fresh session. If useful, give a concise continuation prompt naming the issue and implement-spec skill, explicitly conditional on maintainer approval; otherwise continue without redundant handoff. If preservation is blocked, report the risk and do not recommend discarding context.
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`. Make the published spec independently resumable. Any continuation prompt for implementation must remain conditional on maintainer approval.
 
 ## While Waiting
 
