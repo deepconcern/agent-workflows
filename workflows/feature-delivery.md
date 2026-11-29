@@ -29,7 +29,7 @@ A spec too big for one agent is split into sub-issues, each small enough for one
 
 A context boundary is a point where the next phase can reconstruct its necessary inputs without the original conversation. Evaluate boundaries when a self-reviewed spec is published, approval moves a spec into implementation, an independent slice completes, a self-reviewed PR is published, external review feedback arrives, work changes to an unrelated task, or a session is interrupted or transferred.
 
-At substantial boundaries, evaluate whether earlier history remains useful. When a fresh session would help and the next phase's inputs are recoverable, recommend one with a concise continuation prompt naming the artifact and applicable skill, and state any outstanding approval or decision prerequisite. For example: "Once the maintainer approves spec #42, implement it using the project's AGENTS.md and implement-spec skill." Or: "Address outstanding feedback on PR #43 using respond-to-review; verify each finding against the current implementation and linked spec." Small or context-dependent tasks may continue without a reset or redundant handoff. Compaction is optional after preservation; no token telemetry, numerical budget, automatic session management or provider-specific capability is required. Do not claim to have reset a session merely because you recommended it.
+At substantial boundaries, evaluate whether earlier history remains useful. If a fresh session would help, first verify that the next phase's inputs are recoverable. Then recommend one with a short continuation prompt naming the artifact and skill. State any outstanding approval or decision prerequisite. For example: "Once the maintainer approves spec #42, implement it using the project's AGENTS.md and implement-spec skill." Or: "Address outstanding feedback on PR #43 using respond-to-review; verify each finding against the current implementation and linked spec." Small or context-dependent tasks may continue without a reset or redundant handoff. Compaction is optional after preservation; no token telemetry, numerical budget, automatic session management or provider-specific capability is required. Do not claim to have reset a session merely because you recommended it.
 
 ### Phase-specific context
 
@@ -43,7 +43,9 @@ At substantial boundaries, evaluate whether earlier history remains useful. When
 | Independent PR review | Linked spec, current PR diff, relevant source and tests, project rules. |
 | PR review response | Current spec, PR state, actionable feedback, applicable instructions, relevant source and evidence. |
 
-These are starting points, not limits. Read all applicable project and per-package instructions; expand investigation whenever correctness, security, domain rules or cross-cutting behavior requires it. Retrieve prior decisions and rejected alternatives when material. Prefer targeted searches, relevant file sections, focused diffs and log excerpts; load only applicable skills and reuse verified results while current. Reverify when relevant state changes or evidence is insufficient. A summary is never a substitute for primary evidence when verification is required. Independent reviewers do not need the author's conversation history by default.
+These are starting points, not limits. Read all applicable project and per-package instructions. Expand investigation for correctness, security, domain rules and cross-cutting behavior. Retrieve material prior decisions and rejected alternatives.
+
+Prefer targeted searches, file sections, diffs and log excerpts, including the relevant sections of this workflow. Load only applicable skills. Reuse verified results while current; reverify when state changes or evidence is insufficient. Summaries never replace required primary evidence. Reviewers do not need the author's conversation history by default.
 
 ### Preserve and verify state
 
@@ -55,7 +57,14 @@ Before stopping, transferring work or discarding context, preserve the material 
 - Review threads and response comments record findings, dispositions and decisions.
 - Project docs record durable conventions and domain knowledge.
 
-Reference existing records instead of duplicating adequate information. Once an authorized artifact exists, record material decisions and constraints needed for resumption there, not solely in conversation. If existing records are insufficient, provide a concise handoff naming the task and phase, issue/PR and branch/commit as applicable, completed and remaining work, unresolved decisions/blockers, validation results and checks that could not run. Record it in the relevant existing artifact when persistent storage is necessary and publication authorized. Attribute AI-authored GitHub prose per [principles](../principles.md); never publish full transcripts, hidden reasoning, credentials or unrelated private information. Do not create redundant comments or mandatory standalone handoff files.
+Reference adequate existing records rather than duplicate them. Once an authorized artifact exists, record material decisions and constraints there, not solely in chat. If records are insufficient, provide a concise handoff covering:
+
+- Task and phase; issue/PR and branch/commit as applicable.
+- Completed and remaining work.
+- Unresolved decisions and blockers.
+- Validation results and checks that could not run.
+
+Use the relevant existing artifact when persistent storage is necessary and publication is authorized. Follow the [attribution rule](../principles.md). Never publish full transcripts, hidden reasoning, credentials or unrelated private information. No redundant comments or mandatory standalone handoff files.
 
 Before a spec exists, use a portable chat summary of the goal, current understanding, maintainer answers and rationale, constraints, unresolved questions and relevant references. If interrupted, provide that summary with a continuation prompt; do not assume another session can see the chat. The maintainer may copy it, but need not create an artifact. Do not create issues, edit files or implement during requirements gathering. If the necessary summary cannot be made available to the next session, do not recommend discarding context. Carry agreed decisions into the spec through write-spec once requirements are settled.
 
@@ -65,7 +74,7 @@ Verify successful writes and recoverability before recommending discarding conte
 
 1. Read applicable project instructions and identify the assigned phase.
 2. Retrieve the current authoritative spec, PR or relevant artifact; before a spec exists, start from the transferred requirements summary.
-3. Verify approval, working branch/commit, unresolved decisions and review state as applicable.
+3. Verify approval and the current branch/commit, as applicable. Check unresolved decisions and review state.
 4. Retrieve additional context needed for correctness.
 5. Continue from current state without unnecessarily repeating completed work or replacing an existing recoverable branch. Before a spec exists, continue gathering unresolved requirements rather than inventing a spec or requiring a PR.
 
