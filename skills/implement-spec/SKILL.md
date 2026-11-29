@@ -14,7 +14,7 @@ Steps 4 and 5 of the feature delivery workflow.
 
 ## Initialize or Resume
 
-Use the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`: read applicable project and per-package instructions, verify the current approved spec and its decisions, and retrieve relevant source and tests, expanding as correctness requires. Do not redo requirements gathering solely because the original chat is unavailable. On resumption verify approval, current branch/commit, progress, dependencies, review state and blockers. Continue the existing recoverable branch instead of starting a replacement. Missing essential evidence or a conflict with an approved decision requires retrieval or asking the maintainer, not guessing.
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`, including its implementation and multi-agent guidance. Resume an existing recoverable branch instead of starting over.
 
 ## Plan the Agents
 
@@ -32,10 +32,6 @@ Use the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`: r
 6. Self-review, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the code the diff touches, trim changes the spec doesn't need, check the craftsmanship, and fix what you find.
 7. Run the project's check command after those fixes. If something can't run in your environment, note it in the PR.
 
-## Stop, Transfer or Complete a Phase
-
-Before stopping or transferring, follow the workflow's preservation and verification rules. Use existing artifacts; when insufficient, record the task, issue/branch/commit, progress, remaining work, blockers and validation results in an authorized existing artifact. For a worker slice, preserve the assigned sub-issue, recoverable branch, dependencies and ownership; the coordinator or authorized replacement must verify them before resuming. Never commit unrelated changes. If preservation fails, report what is at risk and do not recommend discarding the session. At substantial boundaries (including publication of the self-reviewed PR), evaluate whether a fresh session would help, and if so provide a concise continuation prompt conditional on any approval or review prerequisite.
-
 ## Open the PR
 
 - Use the project's PR template. Put `Closes #<spec issue>` in the body and list every deviation from the spec (or "None"). Attribute AI-authored PR text published through a human account per the installed `.agent-workflows/principles.md` identity and attribution rule; don't duplicate an adequate existing footer.
@@ -43,11 +39,17 @@ Before stopping or transferring, follow the workflow's preservation and verifica
 - Assign the maintainer. Request their review too, unless the PR is opened under their account (GitHub rejects review requests to the author).
 - Never merge it yourself. When review comments arrive, handle them with [`respond-to-review`](../respond-to-review/SKILL.md): verify each point, sort it, push fixes as new commits (don't force-push over reviewed history), re-run the checks, and reply with the reason to each point you won't apply.
 
+## Stop, Transfer or Complete a Phase
+
+Follow the workflow's preservation, verification and boundary rules when stopping, transferring work, completing a slice or publishing the PR.
+
 ## Hands-on
 
-The maintainer writes the implementation. Make authorized supporting work independently resumable as described in the workflow; preserve tests including expected failures, requested scaffolding, guidance and remaining work as applicable. Verify hands-on restrictions on agent resumption. When the maintainer returns work, inspect the current implementation and provide requested assistance without demanding a structured handoff or assuming implementation authority. You may:
+The maintainer writes the implementation. You may:
 
 - Write tests that define "done" (they may fail until the maintainer implements), and scaffolding they ask for.
 - Post an implementation guide on the issue: files to touch, patterns to follow, pitfalls, and links to concepts worth learning.
 - Answer questions by explaining and pointing. Write implementation code only if the maintainer explicitly asks.
 - Review their PR with `review-pr` when asked.
+
+Follow the workflow's hands-on resumption rules for authorized supporting work. Resumption does not grant implementation authority.
