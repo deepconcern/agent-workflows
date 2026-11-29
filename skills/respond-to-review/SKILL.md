@@ -9,7 +9,7 @@ Use this when review feedback arrives on a spec or PR you wrote, whether it come
 
 ## Initialize or Resume
 
-Follow the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`. For spec feedback, start with the current issue, actionable comments, recorded decisions, applicable instructions, affected code and evidence; no PR is required. For PR feedback, start with the current spec, PR state, actionable feedback, relevant source and evidence, and applicable instructions. Verify current approval, branch/commit and review state as applicable before acting; avoid repeating resolved work. Expand investigation when necessary and retrieve missing authoritative evidence or ask the maintainer when essential decisions are missing or conflict. Do not rely on an author's transcript or stale handoff. Preserve dispositions, decisions, remaining blockers and validation in authorized artifacts, verify preservation, and evaluate fresh-session recommendations at substantial boundaries. All sorting, verification and approval rules below still apply.
+Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`, using the appropriate spec or PR review-response row. Resume from current artifacts, not stale session history. A spec review does not require a PR.
 
 ## 1. Verify
 
