@@ -14,6 +14,8 @@ Before you review, work out what you're reviewing and why:
 - **The goal.** What the spec or PR is meant to achieve, and for whom.
 - **The context.** The linked spec (`Closes #N`), related issues and PRs, and the conventions in the project's `AGENTS.md` files that apply.
 
+Use the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`. For a spec review, start with the current issue, relevant comments and decisions, applicable instructions, affected code and domain docs; no PR is required. For a PR review, start with the linked spec, current diff, relevant source and tests and project rules. Verify current artifacts rather than relying on stale handoffs or requiring the author's transcript. Retrieve targeted evidence and expand as necessary; summaries never replace primary evidence. Preserve material findings in authorized review artifacts and evaluate a fresh session at substantial boundaries without weakening any review rule.
+
 A simple, self-explanatory change needs no questions. If **essential context is missing** (the goal is unclear, a linked spec doesn't exist, you can't tell what "done" means), ask the human in chat and pause. Don't post anything on the item until you can assess it.
 
 ## What to Check
