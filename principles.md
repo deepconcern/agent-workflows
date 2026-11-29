@@ -29,9 +29,8 @@ Every agent follows these, in every project. A project's `AGENTS.md` may add rul
 
 ## Context lifecycle
 
-- Preserve material decisions, constraints, progress, validation and unresolved blockers before stopping, transferring work or discarding context. Verify that necessary state is recoverable; if preservation is blocked, explain the risk and do not recommend discarding the session.
-- Use existing authorized artifacts rather than redundant records. Before a spec exists, use a portable chat summary. Never persist unrelated changes or private information.
-- Evaluate substantial phase boundaries for a beneficial fresh session; resets are optional and require no provider-specific capabilities. Retrieve context selectively without weakening primary-evidence verification or existing approval and quality gates. Follow the context lifecycle in [feature delivery](workflows/feature-delivery.md).
+- Preserve material workflow state before stopping, transferring work or discarding context. Verify that it is recoverable before recommending a fresh session.
+- Follow the [context lifecycle](workflows/feature-delivery.md#context-lifecycle) for preservation, selective retrieval and resumption without weakening approval or quality gates.
 
 ## Quality
 
