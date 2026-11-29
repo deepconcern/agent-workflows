@@ -17,7 +17,7 @@ Step 1 of the feature delivery workflow (`.agent-workflows/workflows/feature-del
 
 ## Interrupted or resumed requirements
 
-Use the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`. On interruption before a spec exists, provide a portable chat summary of the goal, current understanding, maintainer answers and rationale, constraints, unresolved questions and relevant references, plus a continuation prompt. Do not assume the next session can see the chat or require the maintainer to create an artifact. If the summary cannot be made available, identify the risk and do not recommend discarding context. On resumption, verify applicable instructions and relevant evidence, use the recorded answers and ask only unresolved questions. Carry agreed decisions into write-spec when ready.
+Follow the pre-spec handoff and resumption rules in the Context Lifecycle section of `.agent-workflows/workflows/feature-delivery.md`. Preserve answers in a portable chat summary; on resumption, ask only unresolved questions.
 
 ## Don't
 
