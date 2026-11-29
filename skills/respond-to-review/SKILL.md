@@ -7,6 +7,10 @@ description: Use when review feedback arrives on your own spec or PR, to verify 
 
 Use this when review feedback arrives on a spec or PR you wrote, whether it comes from the maintainer, another agent, or a bot. A review is advice. Your job is to judge each point on its merits: not to accept it because a reviewer said it, and not to reject it without checking.
 
+## Initialize or Resume
+
+Follow the context lifecycle in `.agent-workflows/workflows/feature-delivery.md`. For spec feedback, start with the current issue, actionable comments, recorded decisions, applicable instructions, affected code and evidence; no PR is required. For PR feedback, start with the current spec, PR state, actionable feedback, relevant source and evidence, and applicable instructions. Verify current approval, branch/commit and review state as applicable before acting; avoid repeating resolved work. Expand investigation when necessary and retrieve missing authoritative evidence or ask the maintainer when essential decisions are missing or conflict. Do not rely on an author's transcript or stale handoff. Preserve dispositions, decisions, remaining blockers and validation in authorized artifacts, verify preservation, and evaluate fresh-session recommendations at substantial boundaries. All sorting, verification and approval rules below still apply.
+
 ## 1. Verify
 
 Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when your own evidence (tracing the code, running it, or reading the cited rule) shows it holds. Only a must-fix also needs a concrete failure or a broken requirement or rule; a verified improvement where nothing breaks is a should-fix.
