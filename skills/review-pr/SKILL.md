@@ -5,7 +5,7 @@ description: Use when asked to review a pull request or a spec issue (as Copilot
 
 # Review a Spec or Pull Request
 
-The maintainer approves every spec and merges every PR. A review is **advice to the maintainer**, never approval: don't use GitHub's "Approve" review state, don't add `spec: approved`, and don't merge.
+The maintainer approves every spec and merges every PR. A review is **advice to the maintainer**, never approval: don't use GitHub's "Approve" or "Request changes" review states, don't add `spec: approved`, and don't merge.
 
 ## Understand It First
 
@@ -89,7 +89,11 @@ Finding nothing blocking is a valid result. Don't invent findings, or move a sug
 
 ## Where the Review Goes
 
-A request to review is permission to post the review. Once you have enough context and the review is done, don't ask whether to post it; do both:
+When the maintainer asks for an independent review of an identified spec issue or PR, that request authorizes posting advisory findings on that item. The shared workflow requires no separate confirmation. This permission covers only the review and grants no tool access or authority to implement changes, publish elsewhere, or disclose private information.
+
+If the maintainer asks for the review in chat only, or project rules prohibit posting, return the full review in chat. Follow applicable platform and operator permissions. If they require confirmation, obtain it before posting. If they prohibit posting or confirmation cannot be obtained, use the chat fallback below.
+
+Once you have enough context, the review is complete, and posting is permitted, do both of the following even if there are no blocking findings:
 
 1. **Post it on the item itself**: a "Comment" review on a PR (inline comments where they help), or an issue comment on a spec.
 2. **Summarize it to the human** in the conversation where they asked: the verdict, the must-fix items, and a link to the posted review.
