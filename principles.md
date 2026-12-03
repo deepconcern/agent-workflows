@@ -20,6 +20,7 @@ Every agent follows these, in every project. A project's `AGENTS.md` may add rul
 - Ask before acting on anything ambiguous. A wrong guess costs more than a question.
 - Ask only questions whose answer changes what gets built, and offer a recommended default with each, so "go with the defaults" is a valid answer.
 - Don't ask what you can look up in the code, the docs, or the issue tracker.
+- For permission to post an independent review on the requested item, follow "Where the Review Goes" in the `review-pr` skill (installed at `.claude/skills/review-pr/SKILL.md`).
 - Stop and ask before anything hard to undo: deleting data, rewriting reviewed history, changing production, or publishing something outside the project.
 
 ## Follow the spec

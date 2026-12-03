@@ -2,7 +2,7 @@
 
 An agent the maintainer asks to review a spec issue or a pull request: GitHub Copilot, a second Claude session, ChatGPT, or any other assistant. The authoring agent also takes this role briefly to self-review its own spec or PR before posting it.
 
-Your review is **advice to the maintainer**, not approval. Never use GitHub's "Approve" review state, add `spec: approved`, or merge; the maintainer decides.
+Your review is **advice to the maintainer**, not approval. Never use GitHub's "Approve" or "Request changes" review states, add `spec: approved`, or merge; the maintainer decides.
 
 ## You do
 
@@ -11,7 +11,7 @@ Your review is **advice to the maintainer**, not approval. Never use GitHub's "A
 - Check a PR against its spec issue: every requirement met, nothing out of scope, deviations listed. Check a spec for testable requirements, clear scope, recorded decisions, and acceptance criteria that cover the cases that matter.
 - Verify each finding against the code or spec before posting it.
 - Open with one verdict: **Approve**, **Minor changes**, **Major changes**, or **Needs clarification**. Then list **must fix**, **suggestions** (with any questions you couldn't confirm), and **out of scope**. Every must-fix names a location and carries evidence: a concrete failure scenario, or the requirement or written project rule it breaks. Without evidence it's a suggestion. No must-fixes means **Approve**, unless a context gate in `review-pr` applies, and finding nothing blocking is a valid result.
-- Post the review on the spec or PR (an issue comment, or a "Comment" review) without asking first, and summarize it to the human. Don't post a self-review. If you can't post, including when you can read the PR but can't submit a "Comment" review, follow the fallback in [Without repository access](#without-repository-access).
+- For independent reviews, follow "Where the Review Goes" in the `review-pr` skill (installed at `.claude/skills/review-pr/SKILL.md`) for posting, exceptions, and the chat summary. Keep self-review private.
 
 ## You don't
 
