@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Use after requirements are agreed with the maintainer in chat, to write the spec as a GitHub issue labeled "spec: draft" for the maintainer to approve.
+description: Use after requirements are agreed with the maintainer in chat, to write the spec as a draft GitHub issue for the maintainer to approve.
 ---
 
 # Write a Spec
@@ -12,14 +12,16 @@ Step 2 of the feature delivery workflow. The output is an issue in the project's
 Draft the whole issue before publishing anything. The first version on GitHub is the self-reviewed, attributed body.
 
 1. **Draft the body from the Spec template** (locally, not on GitHub), titled `Spec: <goal in a few words>`. Fill every section. In particular:
-   - **Requirements**: numbered, testable statements of what must be true when this is done.
+   - **Requirements**: numbered statements naming the actor, condition and observable result. Use consistent terms and preserve optional versus required behavior. Map each requirement to a scenario. Return consequential gaps to the maintainer before publishing.
    - **Out of Scope**: what this deliberately doesn't do.
    - **Decisions**: every question from the requirements conversation and the maintainer's answer. This is the permanent record, so write it to make sense without the chat.
    - **Design**: concrete changes (schema, data, modules, UI). Name new concepts and why they fit.
    - **Task Breakdown**: how the work splits. If it needs more than one agent, plan one sub-issue per independent slice that doesn't edit the same files as another.
    - **Acceptance Criteria**: one Given/When/Then scenario per behavior that matters (the happy path, the edge cases the domain makes real, the errors a user can hit), concrete enough that each becomes a test. Leave out cases nobody needs.
    - Any project sections in the template (such as domain rules), with links to the project's docs. If you found a gap or error in those docs, add fixing it to the breakdown.
-2. **Self-review the draft**, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the current code it touches, trim scope you added that the goal doesn't need (never an agreed decision without asking), check the craftsmanship of the design, and fix what you find.
+   - Check wording with [edit-prose](../edit-prose/SKILL.md) before self-review.
+
+2. **Self-review the draft**, using [review-spec](../review-spec/SKILL.md) in private self-review mode: trace each requirement through the current code it touches, trim scope you added that the goal doesn't need (never an agreed decision without asking), check the craftsmanship of the design, and fix what you find.
 3. **Attribute the body** according to the shared identity and attribution rule in the installed `.agent-workflows/principles.md`. The issue body must identify its AI author when published through a human account; reuse an adequate existing footer instead of duplicating it.
 4. **Open the issue** with that body, labeled `spec: draft`. Add `hands-on` if the maintainer said they'll implement it, and any project labels `AGENTS.md` asks for (such as a milestone).
 5. **Create sub-issues** only if the breakdown needs more than one agent. Link them to the parent, which stays the spec of record.

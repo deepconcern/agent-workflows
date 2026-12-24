@@ -1,11 +1,13 @@
 ---
 name: review-pr
-description: Use when asked to review a pull request or a spec issue (as Copilot, another agent, or a chat assistant), or to self-review your own spec or PR before posting it.
+description: Review a pull request or privately check a PR draft. For legacy spec requests route to review-spec.
 ---
 
 # Review a Spec or Pull Request
 
 The maintainer approves every spec and merges every PR. A review is **advice to the maintainer**, never approval: don't use GitHub's "Approve" or "Request changes" review states, don't add `spec: approved`, and don't merge.
+
+For a specification, switch once to [review-spec](../review-spec/SKILL.md) and stop. The sections below also serve as shared policy when linked directly.
 
 ## Understand It First
 
@@ -31,14 +33,21 @@ A simple, self-explanatory change needs no questions. If **essential context is 
 7. **Conventions are followed**, as written in the project's `AGENTS.md` files.
 8. **Security.** Inputs are validated server-side, ownership is enforced on the server rather than by hiding UI, no secrets or private details are committed, and user text (including anything sent to a model) is treated as untrusted.
 
+### Focused checks
+
+After the baseline checks, trace each criterion to code and a test. Choose extra checks from the changed lines.
+
+- On error paths trace a failed operation through its caller to the observable result. Check whether a fallback hides failure.
+- For changed tests imagine the defect restored. A literal true assertion still passes. Name the public result that the assertion must distinguish.
+- For new types try constructing an invalid state through a public constructor or deserializer.
+- For changed comments compare the stated guarantee with branches that could invalidate it.
+- For extra indirection identify a concrete maintenance cost before recommending simplification.
+
+Combine repeated reports of the same cause. Keep distinct failures visible. Skip unrelated passes.
+
 ### For a spec
 
-1. **Requirements are testable.** Each is a numbered statement you could check when the work is done.
-2. **Scope is clear.** Out of Scope names what's deliberately left out, and nothing in the requirements contradicts it.
-3. **Decisions are recorded.** Every question from the requirements conversation has the maintainer's answer, readable without the chat.
-4. **Acceptance criteria cover the cases that matter.** Given/When/Then scenarios for the happy path, the edge cases the domain makes real, and the errors a user can hit, concrete enough to become tests. No cases nobody needs.
-5. **Open questions are named.** Anything still undecided is called out, not buried in the design.
-6. **The design fits the project.** It follows the conventions in the project's `AGENTS.md` and its domain docs, and the task breakdown can be built.
+Use the [spec checklist](../review-spec/SKILL.md) in the original review mode. During Self-Review step 4 apply only its numbered checks. Do not restart dispatch or post a second verdict.
 
 ## Verdict
 
@@ -86,6 +95,8 @@ Finding nothing blocking is a valid result. Don't invent findings, or move a sug
   Out of scope
   - <note> (follow-up candidate)
   ```
+
+Use [edit-prose](../edit-prose/SKILL.md) on the review draft without changing evidence or verdict.
 
 ## Where the Review Goes
 

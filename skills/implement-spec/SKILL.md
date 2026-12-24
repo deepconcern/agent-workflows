@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: Use when a spec issue is labeled "spec: approved" (or "hands-on"), to implement it test-first with one or more agents and open a PR for the maintainer to review and merge.
+description: Implement a maintainer-approved specification test-first through a PR. For hands-on work, provide only authorized support.
 ---
 
 # Implement an Approved Spec
@@ -27,10 +27,12 @@ Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-deli
 1. For new work, branch from the up-to-date default branch (for example `spec-<issue>-<short-name>`), unless you were given a branch. For in-progress work, verify and resume the authorized recoverable branch.
 2. Read the project's `AGENTS.md` (and any per-package `AGENTS.md` where you work) and the domain docs it lists. Use the project's own skills when they apply.
 3. Follow the spec. If it turns out wrong or incomplete, stop and ask with a comment on the issue and a message to the maintainer. Don't change scope silently.
-4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): turn each Given/When/Then acceptance criterion into a test, see it fail, then implement until it passes. Never skip or weaken a test to pass.
+4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): list all Given/When/Then cases first. For a reported bug or an unexpected failure, use [debug-problem](../debug-problem/SKILL.md). For each public behavior in turn, observe a failing test, implement the minimum to pass, refactor and rerun before moving on. Never skip or weaken a test to pass.
 5. Update the roadmap in the same branch if the work checks off an item and the project keeps one.
 6. Self-review, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the code the diff touches, trim changes the spec doesn't need, check the craftsmanship, and fix what you find.
 7. Run the project's check command after those fixes. If something can't run in your environment, note it in the PR.
+
+Use [edit-prose](../edit-prose/SKILL.md) on changed comments and the PR draft before publishing. Preserve verification limits and deviations.
 
 ## Open the PR
 

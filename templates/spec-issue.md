@@ -15,7 +15,7 @@ labels: ["spec: draft"]
 
 ## Requirements
 
-<!-- Numbered, testable statements of what must be true when this is done. -->
+<!-- Name the actor, condition and observable result. Map each numbered requirement to a scenario. -->
 
 1.
 
@@ -55,6 +55,6 @@ Cover the happy path, the edge cases worth naming, and the errors a user can hit
 
 ## Self-Review
 
-<!-- Tick before publishing: see the Self-Review section of the review-pr skill. -->
+<!-- Tick before publishing: use the review-spec skill in private self-review mode. -->
 
 - [ ] Self-reviewed: each requirement traced through the code it touches; craftsmanship checked

@@ -6,7 +6,7 @@ Your review is **advice to the maintainer**, not approval. Never use GitHub's "A
 
 ## You do
 
-- Follow [`review-pr`](../skills/review-pr/SKILL.md), plus any project review checklist that the project's `AGENTS.md` links.
+- For a spec use [review-spec](../skills/review-spec/SKILL.md). For a PR follow [`review-pr`](../skills/review-pr/SKILL.md), plus any project review checklist that the project's `AGENTS.md` links.
 - Understand the goal and context first. If essential context is missing, ask in chat and pause before reviewing.
 - Check a PR against its spec issue: every requirement met, nothing out of scope, deviations listed. Check a spec for testable requirements, clear scope, recorded decisions, and acceptance criteria that cover the cases that matter.
 - Verify each finding against the code or spec before posting it.
