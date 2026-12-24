@@ -13,7 +13,7 @@ Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-deli
 
 ## 1. Verify
 
-Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when your own evidence (tracing the code, running it, or reading the cited rule) shows it holds. Only a must-fix also needs a concrete failure or a broken requirement or rule; a verified improvement where nothing breaks is a should-fix.
+For a reported failure, use [debug-problem](../debug-problem/SKILL.md) for diagnosis only until this procedure verifies, sorts and permits action. Check every claim against the code, the spec, or the docs before you sort it. Read the code path, the test, or the rule it cites. A claim is verified when your own evidence (tracing the code, running it, or reading the cited rule) shows it holds. Only a must-fix also needs a concrete failure or a broken requirement or rule; a verified improvement where nothing breaks is a should-fix.
 
 ## 2. Sort
 
