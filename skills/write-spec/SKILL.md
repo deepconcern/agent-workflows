@@ -1,6 +1,6 @@
 ---
 name: write-spec
-description: Use after requirements are agreed with the maintainer in chat, to write the spec as a GitHub issue labeled "spec: draft" for the maintainer to approve.
+description: Use after requirements are agreed with the maintainer in chat, to write the spec as a draft GitHub issue for the maintainer to approve.
 ---
 
 # Write a Spec

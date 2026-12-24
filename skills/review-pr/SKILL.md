@@ -1,13 +1,13 @@
 ---
 name: review-pr
-description: Use when asked to review a pull request or a spec issue (as Copilot, another agent, or a chat assistant), or to self-review your own spec or PR before posting it.
+description: Review a pull request or privately check a PR draft. For legacy spec requests route to review-spec.
 ---
 
 # Review a Spec or Pull Request
 
 The maintainer approves every spec and merges every PR. A review is **advice to the maintainer**, never approval: don't use GitHub's "Approve" or "Request changes" review states, don't add `spec: approved`, and don't merge.
 
-For a specification, delegate once to [review-spec](../review-spec/SKILL.md) and stop. The sections below also serve as shared policy when linked directly.
+For a specification, switch once to [review-spec](../review-spec/SKILL.md) and stop. The sections below also serve as shared policy when linked directly.
 
 ## Understand It First
 

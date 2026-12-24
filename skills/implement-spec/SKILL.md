@@ -1,6 +1,6 @@
 ---
 name: implement-spec
-description: Use when a spec issue is labeled "spec: approved" (or "hands-on"), to implement it test-first with one or more agents and open a PR for the maintainer to review and merge.
+description: Implement a maintainer-approved specification test-first through a PR. For hands-on work, provide only authorized support.
 ---
 
 # Implement an Approved Spec
