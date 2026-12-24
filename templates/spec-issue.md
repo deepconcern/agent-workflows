@@ -55,6 +55,6 @@ Cover the happy path, the edge cases worth naming, and the errors a user can hit
 
 ## Self-Review
 
-<!-- Tick before publishing: see the review-spec in private self-review mode. -->
+<!-- Tick before publishing: use the review-spec skill in private self-review mode. -->
 
 - [ ] Self-reviewed: each requirement traced through the code it touches; craftsmanship checked

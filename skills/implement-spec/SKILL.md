@@ -27,7 +27,7 @@ Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-deli
 1. For new work, branch from the up-to-date default branch (for example `spec-<issue>-<short-name>`), unless you were given a branch. For in-progress work, verify and resume the authorized recoverable branch.
 2. Read the project's `AGENTS.md` (and any per-package `AGENTS.md` where you work) and the domain docs it lists. Use the project's own skills when they apply.
 3. Follow the spec. If it turns out wrong or incomplete, stop and ask with a comment on the issue and a message to the maintainer. Don't change scope silently.
-4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): list all Given/When/Then cases first. For a failure, use [debug-problem](../debug-problem/SKILL.md). For each public behavior in turn, observe a failing test, implement the minimum to pass, refactor and rerun before moving on. Never skip or weaken a test to pass.
+4. **Test first**, following [`write-tests`](../write-tests/SKILL.md): list all Given/When/Then cases first. For a reported bug or an unexpected failure, use [debug-problem](../debug-problem/SKILL.md). For each public behavior in turn, observe a failing test, implement the minimum to pass, refactor and rerun before moving on. Never skip or weaken a test to pass.
 5. Update the roadmap in the same branch if the work checks off an item and the project keeps one.
 6. Self-review, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the code the diff touches, trim changes the spec doesn't need, check the craftsmanship, and fix what you find.
 7. Run the project's check command after those fixes. If something can't run in your environment, note it in the PR.
