@@ -23,7 +23,7 @@ def stage(root, names, copy):
     for page in docs.rglob('*.md'):
         if page.parent == docs / "templates":
             continue
-        prefix = os.path.relpath(root / CLAUDE, page.parent)
+        prefix = Path(os.path.relpath(root / CLAUDE, page.parent)).as_posix()
         content = re.sub(r'\]\((?:\.\./)*skills/', f']({prefix}/', page.read_text())
         if page == docs / 'README.md':
             content = re.sub(r'\[([^]]+)\]\(install\.sh\)', r'\1', content)
@@ -45,9 +45,17 @@ def validate(root, names):
     for name in names:
         page = root / CLAUDE / name / 'SKILL.md'
         header, sep, body = page.read_text().partition('\n---\n')
+        description = re.search(r'^description:[ \t]*(.*)$', header, re.M)
+        value = description.group(1).strip() if description else ''
+        if value.startswith(("'", '"')):
+            if len(value) < 2 or not value.endswith(value[0]):
+                raise ValueError(f'Unclosed description quote in {page}')
+            value = value[1:-1].strip()
+        elif ': ' in value or value.startswith('#'):
+            raise ValueError(f'Quote YAML punctuation in {page}')
         if (not header.startswith('---\n') or not sep or not body.strip()
                 or f'name: {name}' not in header.splitlines()
-                or not re.search(r'^description:[ \t]+\S', header, re.M)):
+                or not value):
             raise ValueError(f'Invalid skill metadata or empty body: {page}')
     for page in root.rglob('*.md'):
         if page.parent == root / DOCS / 'templates':
@@ -143,7 +151,11 @@ def install(dest, tag, copy):
                 raise
         shutil.rmtree(work)
         raise
-    shutil.rmtree(work)
+    # Once published, cleanup trouble must not masquerade as a failed upgrade.
+    try:
+        shutil.rmtree(work)
+    except OSError as error:
+        print(f'Installed, but could not remove {work}: {error}', file=sys.stderr)
 
 
 if __name__ == '__main__':

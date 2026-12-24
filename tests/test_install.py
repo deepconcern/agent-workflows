@@ -141,6 +141,8 @@ setattr(module, op, fail)
         skill = self.src / 'skills/write-tests/SKILL.md'
         original = skill.read_text()
         for tag, content in [('wrong', original.replace('name: write-tests', 'name: wrong')),
+                             ('colon', re.sub('description:.*', 'description: read spec: draft', original)),
+                             ('empty', re.sub('description:.*', 'description: ""', original)),
                              ('blank', re.sub('description:.*', 'description: ', original)),
                              ('broken', original + '\n[missing](references/gone.md)')]:
             skill.write_text(content)
