@@ -24,14 +24,14 @@ def stage(root, names, copy):
         if page.parent == docs / "templates":
             continue
         prefix = Path(os.path.relpath(root / CLAUDE, page.parent)).as_posix()
-        content = re.sub(r'\]\((?:\.\./)*skills/', f']({prefix}/', page.read_text())
+        content = re.sub(r'\]\((?:\.\./)*skills/', f']({prefix}/', page.read_text(encoding='utf-8'))
         if page == docs / 'README.md':
             content = re.sub(r'\[([^]]+)\]\(install\.sh\)', r'\1', content)
-        page.write_text(content)
+        page.write_text(content, encoding='utf-8')
 
     for path, manifest in MANIFESTS.items():
         (root / path).mkdir(parents=True)
-        (docs / manifest).write_text(''.join(name + '\n' for name in names))
+        (docs / manifest).write_text(''.join(name + '\n' for name in names), encoding='utf-8')
     for name in names:
         shutil.copytree(SOURCE / 'skills' / name, root / CLAUDE / name)
         target = root / AGENTS / name
@@ -44,7 +44,7 @@ def stage(root, names, copy):
 def validate(root, names):
     for name in names:
         page = root / CLAUDE / name / 'SKILL.md'
-        header, sep, body = page.read_text().partition('\n---\n')
+        header, sep, body = page.read_text(encoding='utf-8').partition('\n---\n')
         description = re.search(r'^description:[ \t]*(.*)$', header, re.M)
         value = description.group(1).strip() if description else ''
         if value.startswith(("'", '"')):
@@ -60,7 +60,7 @@ def validate(root, names):
     for page in root.rglob('*.md'):
         if page.parent == root / DOCS / 'templates':
             continue  # Consumers place templates in the project, checked separately.
-        for link in re.findall(r'\]\(([^)#]+)', page.read_text()):
+        for link in re.findall(r'\]\(([^)#]+)', page.read_text(encoding='utf-8')):
             if '://' in link or link.startswith('mailto:'):
                 continue
             target = (page.parent / link).resolve()
@@ -79,7 +79,7 @@ def plan(dest, names):
                 raise ValueError(f'Expected a real directory: {parent}')
         if record.is_symlink():
             raise ValueError(f'Unexpected manifest link: {record}')
-        previous = set(record.read_text().splitlines()) if record.exists() else set()
+        previous = set(record.read_text(encoding='utf-8').splitlines()) if record.exists() else set()
         for name in sorted(previous.union(names)):
             if not re.fullmatch('[a-z0-9]+(-[a-z0-9]+)*', name):
                 raise ValueError(f'Invalid skill name: {name!r}')
@@ -140,7 +140,7 @@ def install(dest, tag, copy):
             except OSError as error:
                 raise ValueError(f'Link probe failed ({error}). Retry with --copy') from error
         stage(new, names, copy)
-        (new / DOCS / 'VERSION').write_text(tag + '\n')
+        (new / DOCS / 'VERSION').write_text(tag + '\n', encoding='utf-8')
         validate(new, names)
         publish(dest, paths, new, backup)
     except BaseException:

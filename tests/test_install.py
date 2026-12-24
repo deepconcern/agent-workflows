@@ -62,15 +62,29 @@ class Installation(unittest.TestCase):
                     self.assertEqual(snapshot(skill), snapshot(installed))
             for page in (root / DOCS).rglob('*.md'):
                 origin = root if page.parent.name == 'templates' else page.parent
-                for link in re.findall(r'\]\(([^)#]+)', page.read_text()):
+                for link in re.findall(r'\]\(([^)#]+)', page.read_text(encoding='utf-8')):
                     if '://' not in link:
                         self.assertTrue((origin / link).exists(), (page, link))
+
+    def test_install_with_ascii_locale(self):
+        marker = '“Résumé”'
+        with (self.src / 'README.md').open('a', encoding='utf-8') as guide:
+            guide.write(marker)
+        self.tag('unicode')
+        for mode in ('link', 'copy'):
+            with self.subTest(mode=mode):
+                self.install('unicode', mode=mode, LC_ALL='C', PYTHONUTF8='0', PYTHONCOERCECLOCALE='0')
+                guide = self.project / DOCS / 'README.md'
+                self.assertIn(marker, guide.read_text(encoding='utf-8'))
 
     def legacy(self):
         docs = self.project / DOCS
         docs.mkdir()
         (docs / 'VERSION').write_text('legacy\n')
-        (docs / 'SKILLS').write_text('retired\n')
+        (docs / 'SKILLS').write_text('debug-problem\nretired\n')
+        existing = self.project / CLAUDE / 'debug-problem'
+        existing.mkdir(parents=True)
+        (existing / 'SKILL.md').write_text('previous version')
         (self.project / CLAUDE / 'retired').mkdir(parents=True)
         for path in (CLAUDE, AGENTS):
             (self.project / path).mkdir(parents=True, exist_ok=True)
@@ -112,20 +126,26 @@ class Installation(unittest.TestCase):
         # Inject one OS error in the installer process, without production fault switches.
         (self.base / 'sitecustomize.py').write_text("""
 import os, shutil
-op = os.environ['FAIL']
+case = os.environ['FAIL']
+op = 'replace' if case == 'docs' else case
 module = shutil if op == 'copytree' else os
 original = getattr(module, op)
 calls = 0
 def fail(*args, **kwargs):
     global calls
     calls += 1
-    if calls == {'symlink': 1, 'replace': 2, 'copytree': 4}[op]:
-        raise OSError('injected ' + op)
+    if case == 'docs':
+        # Fail after the old guide tree and both skill views have moved.
+        hit = args[0].name == '.agent-workflows' and args[0].parent.name == 'new'
+    else:
+        hit = calls == {'symlink': 1, 'replace': 2, 'copytree': 4}[op]
+    if hit:
+        raise OSError('injected ' + case)
     return original(*args, **kwargs)
 setattr(module, op, fail)
 """)
         for legacy in (False, True):
-            for op in ('symlink', 'copytree', 'replace'):
+            for op in ('symlink', 'copytree', 'replace', 'docs'):
                 for mode in ('copy', 'link'):
                     shutil.rmtree(self.project)
                     self.project.mkdir()
@@ -139,13 +159,13 @@ setattr(module, op, fail)
 
     def test_invalid_package(self):
         skill = self.src / 'skills/write-tests/SKILL.md'
-        original = skill.read_text()
+        original = skill.read_text(encoding='utf-8')
         for tag, content in [('wrong', original.replace('name: write-tests', 'name: wrong')),
                              ('colon', re.sub('description:.*', 'description: read spec: draft', original)),
                              ('empty', re.sub('description:.*', 'description: ""', original)),
                              ('blank', re.sub('description:.*', 'description: ', original)),
                              ('broken', original + '\n[missing](references/gone.md)')]:
-            skill.write_text(content)
+            skill.write_text(content, encoding='utf-8')
             self.tag(tag)
             self.install(tag, failure=True)
             self.assertEqual(snapshot(self.project), {})
