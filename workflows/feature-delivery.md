@@ -17,6 +17,8 @@ How every feature, enhancement, bug fix, or roadmap milestone gets built. The ma
 | 5. Open PR | Agent | A PR that closes the spec issue, assigned to the maintainer | [`implement-spec`](../skills/implement-spec/SKILL.md) |
 | 6. Review and merge | Maintainer, optionally helped by review agents | The merged PR | [`review-pr`](../skills/review-pr/SKILL.md), [`respond-to-review`](../skills/respond-to-review/SKILL.md) (for the author) |
 
+For reusable procedures pair [write-skill](../skills/write-skill/SKILL.md) with [review-skill](../skills/review-skill/SKILL.md). For user guides pair [write-documentation](../skills/write-documentation/SKILL.md) with [review-documentation](../skills/review-documentation/SKILL.md). These activities stay within the current phase and its permissions.
+
 ### Why a spec issue
 
 The spec lives in the issue tracker, not in a chat log, so the decisions and their reasons outlast any one conversation and any one agent. Its acceptance criteria are written as Given/When/Then scenarios, and each becomes a test. Reviewing them is how the maintainer decides which cases get tested before any code exists.

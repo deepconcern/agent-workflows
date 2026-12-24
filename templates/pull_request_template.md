@@ -1,6 +1,6 @@
 ## Summary
 
-<!-- What changed, in a few sentences. -->
+<!-- Lead with observable behavior. Explain important trade-offs and limitations. -->
 
 Closes #
 

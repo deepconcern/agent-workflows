@@ -23,6 +23,10 @@ Every agent follows these, in every project. A project's `AGENTS.md` may add rul
 - For permission to post an independent review on the requested item, follow "Where the Review Goes" in the `review-pr` skill (installed at `.claude/skills/review-pr/SKILL.md`).
 - Stop and ask before anything hard to undo: deleting data, rewriting reviewed history, changing production, or publishing something outside the project.
 
+## Writing for readers
+
+Use [edit-prose](skills/edit-prose/SKILL.md) for engineering text. For substantial guides and READMEs use [write-documentation](skills/write-documentation/SKILL.md) and [review-documentation](skills/review-documentation/SKILL.md). Preserve attribution and report what you actually verified.
+
 ## Follow the spec
 
 - Build what the approved spec says. If it turns out wrong or incomplete, stop and ask rather than quietly changing scope, and list every deviation in the PR.

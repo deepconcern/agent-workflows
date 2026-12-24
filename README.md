@@ -24,8 +24,15 @@ Everything here is plain Markdown, so any agent can follow it: Claude Code, GitH
 | [`write-spec`](skills/write-spec/SKILL.md) | Requirements are agreed and a spec issue is needed |
 | [`implement-spec`](skills/implement-spec/SKILL.md) | A spec is approved (or is `hands-on`) |
 | [`write-tests`](skills/write-tests/SKILL.md) | Writing or changing any test |
-| [`review-pr`](skills/review-pr/SKILL.md) | Reviewing a spec or PR, or self-reviewing your own before posting it |
+| [`review-pr`](skills/review-pr/SKILL.md) | Reviewing a PR, including private self-review. Legacy spec calls route to review-spec |
 | [`respond-to-review`](skills/respond-to-review/SKILL.md) | Review feedback arrives on your own spec or PR |
+| [`write-skill`](skills/write-skill/SKILL.md) | Defining a reusable procedure and its evaluation cases |
+| [`review-skill`](skills/review-skill/SKILL.md) | Checking a skill’s routing, instructions and examples |
+| [`review-spec`](skills/review-spec/SKILL.md) | Reviewing a spec or privately checking a draft |
+| [`debug-problem`](skills/debug-problem/SKILL.md) | Investigating a reported failure |
+| [`edit-prose`](skills/edit-prose/SKILL.md) | Editing engineering comments, requirements and review text |
+| [`write-documentation`](skills/write-documentation/SKILL.md) | Writing guides and READMEs |
+| [`review-documentation`](skills/review-documentation/SKILL.md) | Checking reader comprehension and technical claims |
 
 ## Context Lifecycle
 
@@ -38,10 +45,11 @@ The shared files say *how* to work. Each project's own `AGENTS.md` says *who* an
 1. **Install a pinned version** from the project root:
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/deepconcern/agent-workflows/v1.0.0/install.sh | sh -s -- v1.0.0
+   # Set TAG to the selected release before running.
+   curl -fsSL "https://raw.githubusercontent.com/deepconcern/agent-workflows/${TAG:?}/install.sh" | sh -s -- "$TAG"
    ```
 
-   This copies the docs into `.agent-workflows/` (with a `VERSION` file) and the skills into `.claude/skills/`, where Claude Code and Copilot find them. Commit both. Agents then read local files, with no network needed, and the copy only changes when you run the installer again with a newer tag.
+   This copies the docs into `.agent-workflows/` (with a `VERSION` file) and the skills into `.claude/skills/`, with a second view in `.agents/skills/`. Commit all three directories. Agents then read local files, with no network needed, and the copy only changes when you run the installer again with a newer tag.
 
 2. **Write the project's `AGENTS.md`** from [`templates/AGENTS.md`](templates/AGENTS.md). Fill in the Workflow Settings table and keep only what is specific to the project: stack, commands, layout, and local rules.
 
