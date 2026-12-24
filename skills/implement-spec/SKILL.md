@@ -32,6 +32,8 @@ Follow the Context Lifecycle section of `.agent-workflows/workflows/feature-deli
 6. Self-review, following the Self-Review section of [`review-pr`](../review-pr/SKILL.md): trace each requirement through the code the diff touches, trim changes the spec doesn't need, check the craftsmanship, and fix what you find.
 7. Run the project's check command after those fixes. If something can't run in your environment, note it in the PR.
 
+Use [edit-prose](../edit-prose/SKILL.md) on changed comments and the PR draft before publishing. Preserve verification limits and deviations.
+
 ## Open the PR
 
 - Use the project's PR template. Put `Closes #<spec issue>` in the body and list every deviation from the spec (or "None"). Attribute AI-authored PR text published through a human account per the installed `.agent-workflows/principles.md` identity and attribution rule; don't duplicate an adequate existing footer.

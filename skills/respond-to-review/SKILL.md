@@ -51,6 +51,8 @@ The maintainer's word overrides your sorting. If the maintainer tells you to app
 
 ## 5. Post the Sorted List
 
+Check the draft with [edit-prose](../edit-prose/SKILL.md), retaining the verified classifications.
+
 Post one short comment on the spec or PR, attributed per the identity and attribution rule in the installed `.agent-workflows/principles.md`. Link existing inline review threads instead of repeating them, and keep replying in those threads as usual. Leave out empty buckets.
 
 ```

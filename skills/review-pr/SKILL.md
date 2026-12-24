@@ -96,6 +96,8 @@ Finding nothing blocking is a valid result. Don't invent findings, or move a sug
   - <note> (follow-up candidate)
   ```
 
+Use [edit-prose](../edit-prose/SKILL.md) on the review draft without changing evidence or verdict.
+
 ## Where the Review Goes
 
 When the maintainer asks for an independent review of an identified spec issue or PR, that request authorizes posting advisory findings on that item. The shared workflow requires no separate confirmation. This permission covers only the review and grants no tool access or authority to implement changes, publish elsewhere, or disclose private information.

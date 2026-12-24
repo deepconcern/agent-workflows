@@ -19,6 +19,8 @@ Draft the whole issue before publishing anything. The first version on GitHub is
    - **Task Breakdown**: how the work splits. If it needs more than one agent, plan one sub-issue per independent slice that doesn't edit the same files as another.
    - **Acceptance Criteria**: one Given/When/Then scenario per behavior that matters (the happy path, the edge cases the domain makes real, the errors a user can hit), concrete enough that each becomes a test. Leave out cases nobody needs.
    - Any project sections in the template (such as domain rules), with links to the project's docs. If you found a gap or error in those docs, add fixing it to the breakdown.
+   - Check wording with [edit-prose](../edit-prose/SKILL.md) before self-review.
+
 2. **Self-review the draft**, using [review-spec](../review-spec/SKILL.md) in private self-review mode: trace each requirement through the current code it touches, trim scope you added that the goal doesn't need (never an agreed decision without asking), check the craftsmanship of the design, and fix what you find.
 3. **Attribute the body** according to the shared identity and attribution rule in the installed `.agent-workflows/principles.md`. The issue body must identify its AI author when published through a human account; reuse an adequate existing footer instead of duplicating it.
 4. **Open the issue** with that body, labeled `spec: draft`. Add `hands-on` if the maintainer said they'll implement it, and any project labels `AGENTS.md` asks for (such as a milestone).
