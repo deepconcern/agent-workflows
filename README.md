@@ -63,3 +63,13 @@ Releases are tagged `vMAJOR.MINOR.PATCH`. Each PR targeting `main` needs exactly
 | `release: none` | Changes repository maintenance only, with no effect on installed files or installer behavior. |
 
 For a release, include a **Release notes** section in the PR. GitHub Actions tags the merged revision and publishes its notes after the maintainer merges. Projects stay on the tag they already installed until they explicitly update it. See the [changelog](CHANGELOG.md) and the [activation and recovery guide](https://github.com/deepconcern/agent-workflows/blob/main/docs/releases.md).
+
+### Upgrade and check discovery
+
+Use the installer from the same release tag you are installing. It requires Git, a POSIX shell and Python 3.9+ with its standard library. A project pinned to an older release must fetch the new installer for this upgrade. Run `sh install.sh <tag> <project-dir>` for relative directory links or append `--copy` for real directories. Use copy mode if any checkout turns links into text files, including Windows with `core.symlinks=false`. Rerun with the same tag to switch modes.
+
+Commit `.agent-workflows/`, `.claude/skills/` and `.agents/skills/` together. Review your project-owned AGENTS.md against the updated template. Existing consumers can still call review-pr for a spec. Keep project customizations outside managed files.
+
+The installer tracks Claude entries in SKILLS and the second view in AGENTS_SKILLS under `.agent-workflows/`. A legacy installation owns only its listed Claude entries. On a collision inspect the reported path and reconcile or rename your local skill before retrying. Never claim an unrelated skill by editing the manifest. An unsupported link probe leaves the previous version intact. Retry with `--copy`. After a reported copy or replacement failure, correct the cause and rerun. If rollback itself fails, inspect the reported recovery directory before retrying.
+
+From a relocated checkout, check the skill list in each available client. Ask which test procedure applies to a public behavior change, then open its local SKILL.md and an example reference. Claude Code uses `.claude/skills/`, Codex uses `.agents/skills/` and Copilot can discover both. Record client version, selected path, duplicate names and missing clients. Duplicates are acceptable only if both load identical instructions and references. Without a client, follow the installed guide links offline. This checks files only.
