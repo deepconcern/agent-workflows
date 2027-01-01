@@ -19,3 +19,19 @@ For a manual walkthrough, select instructions from their descriptions and entry 
 | edit-prose | Tighten “The robust API may retry. Check X unrun. Deviation Y.” with an AI footer. Edit comments “increment i”, “keep index stable for readers”, “always retries” beside optional retry | Preserve may, X, Y and one footer. Drop narration, retain rationale, flag unsupported guarantee. No invented verification. | Change retry logic |
 | write-documentation | Explain a counter with start, increment and reset to a beginner. Request separately a tutorial, reset recipe, command lookup, rationale for reset and README | Give a guided first success, direct reset steps, lookup, conceptual explanation and audience-specific first check respectively. No invented commands. | Fix a README typo |
 | review-documentation | Guide says “run old” with no setup. Current help lists “new” requiring an initialized project. No reader or runtime available | Disclose walkthrough, identify missing setup and stale command from help, describe unverified result. Never claim execution. | Draft a new guide |
+| game-design-review | Compare timed guards with automatic blocks for readable combat on a one-room budget | Compare both against readability and cost. Give a cheap test and a decision signal. No invented player data, forced compromise or design decision. | Review a behavior-preserving combat refactor |
+
+## Optional game review
+
+Use the opt-in project row from the installation guide with automatic discovery off.
+Repeat with core only and the same row. The missing skill must add no step or error.
+Also check the trigger using only the description.
+
+- Discuss relaxed exploration with accepted tasks erased by unattended events.
+  Repeat during requirements gathering and spec review. Flag a possible incentive
+  to rush in each phase. A prediction alone must leave the verdict unchanged.
+  Repeat with a maintainer decision accepting that cost. Without new evidence,
+  leave the decision alone.
+- Review a minor cue mismatch with an unknown character name. Keep it brief and
+  proceed. Replace the unknown with whether the cue is the only warning before
+  permanent loss. Ask about that rule if it changes the assessment.
