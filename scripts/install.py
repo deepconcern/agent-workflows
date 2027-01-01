@@ -43,7 +43,8 @@ def read_groups(path):
         raise ValueError(f'{path}: skills.groups must be an array of strings')
     for group in groups:
         if group not in OPTIONAL_GROUPS:
-            raise ValueError(f'{path}: unknown skill group {group!r}')
+            raise ValueError(f'{path}: unknown skill group {group!r}. '
+                             f'Available groups: {", ".join(sorted(OPTIONAL_GROUPS))}')
     return groups
 
 

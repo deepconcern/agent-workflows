@@ -178,12 +178,16 @@ sys.modules['tomllib'] = None
             self.assertEqual((self.project / path / 'personal').read_text(), 'mine')
 
     def test_invalid_config_preserves_destination(self):
+        diagnostics = {
+            'skills.groups = [["game-development"]]': 'array of strings',
+            'skills.groups = ["unknown"]': 'Available groups: game-development',
+        }
         for upgrade in (False, True):
             if upgrade:
                 self.config.write_text(GAME)
                 self.install()
             for invalid in ('[', '', '[skills]', 'skills.groups = "game-development"',
-                            'skills.groups = [1]', 'skills.groups = ["unknown"]',
+                            'skills.groups = [1]', *diagnostics,
                             'skills.groups = ["../write-tests"]', GAME + 'typo = true',
                             'typo = true\n' + GAME, 'dangling', 'directory'):
                 with self.subTest(upgrade=upgrade, invalid=invalid):
@@ -195,7 +199,10 @@ sys.modules['tomllib'] = None
                     else:
                         self.config.write_text(invalid)
                     before = snapshot(self.project)
-                    self.assertIn(self.config.name, self.install(failure=True))
+                    error = self.install(failure=True)
+                    self.assertIn(self.config.name, error)
+                    if invalid in diagnostics:
+                        self.assertIn(diagnostics[invalid], error)
                     self.assertEqual(snapshot(self.project), before)
             self.config.rmdir()
 
