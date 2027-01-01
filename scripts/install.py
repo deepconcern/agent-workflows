@@ -6,11 +6,53 @@ import shutil
 import sys
 import tempfile
 
+if sys.version_info < (3, 11):
+    sys.exit("Install failed: Python 3.11 or newer is required")
+
 SOURCE = Path(__file__).resolve().parents[1]
 DOCS = Path('.agent-workflows')
 CLAUDE = Path('.claude/skills')
 AGENTS = Path('.agents/skills')
 MANIFESTS = {CLAUDE: 'SKILLS', AGENTS: 'AGENTS_SKILLS'}
+
+OPTIONAL_GROUPS = {'game-development': {'game-design-review'}}
+
+
+def read_groups(path):
+    import tomllib
+
+    # A broken symlink must not silently deselect installed groups.
+    try:
+        path.lstat()
+    except FileNotFoundError:
+        return []
+    if not path.is_file():
+        raise ValueError(f'{path}: expected a readable file')
+    try:
+        with path.open('rb') as stream:
+            config = tomllib.load(stream)
+    except ValueError as error:
+        raise ValueError(f'{path}: {error}') from error
+
+    skills = config.get('skills')
+    if (set(config) != {'skills'} or not isinstance(skills, dict)
+            or set(skills) != {'groups'}):
+        raise ValueError(f'{path}: expected only the skills.groups setting')
+    groups = skills['groups']
+    if not isinstance(groups, list) or not all(isinstance(g, str) for g in groups):
+        raise ValueError(f'{path}: skills.groups must be an array of strings')
+    for group in groups:
+        if group not in OPTIONAL_GROUPS:
+            raise ValueError(f'{path}: unknown skill group {group!r}')
+    return groups
+
+
+def selected_skills(dest):
+    available = {p.name for p in (SOURCE / 'skills').iterdir() if p.is_dir()}
+    selected = available.difference(*OPTIONAL_GROUPS.values())
+    for group in read_groups(dest / 'agent-workflows.toml'):
+        selected.update(OPTIONAL_GROUPS[group])
+    return sorted(selected)
 
 
 def stage(root, names, copy):
@@ -121,7 +163,7 @@ def publish(dest, paths, new, backup):
 
 
 def install(dest, tag, copy):
-    names = sorted(p.name for p in (SOURCE / 'skills').iterdir() if p.is_dir())
+    names = selected_skills(dest)
     if not names:
         raise ValueError('Empty skill set')
     paths = plan(dest, names)

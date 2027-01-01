@@ -12,6 +12,15 @@ CLAUDE = '.claude/skills'
 AGENTS = '.agents/skills'
 
 
+CORE = {
+    'debug-problem', 'edit-prose', 'gather-requirements', 'implement-spec',
+    'respond-to-review', 'review-documentation', 'review-pr', 'review-skill',
+    'review-spec', 'write-documentation', 'write-skill', 'write-spec', 'write-tests',
+}
+REVIEW = 'game-design-review'
+GAME = '[skills]\ngroups = ["game-development"]\n'
+
+
 def snapshot(root):
     return {str(p.relative_to(root)): os.readlink(p) if p.is_symlink() else
             p.read_bytes() if p.is_file() else None for p in root.rglob('*')}
@@ -28,6 +37,10 @@ class Installation(unittest.TestCase):
         shutil.copytree(ROOT, self.src, ignore=shutil.ignore_patterns('.git', '.codex', '__pycache__'))
         self.git('init', '-q')
         self.tag('first')
+
+    @property
+    def config(self):
+        return self.project / 'agent-workflows.toml'
 
     def git(self, *args):
         subprocess.run(['git', '-c', 'user.name=test', '-c', 'user.email=test@example.invalid',
@@ -46,7 +59,57 @@ class Installation(unittest.TestCase):
         self.assertEqual(bool(result.returncode), failure, result.stderr)
         return result.stderr
 
+    def test_python_minimum(self):
+        (self.base / 'sitecustomize.py').write_text("""
+import sys
+sys.version_info = (3, 10, 0, 'final', 0)
+sys.modules['tomllib'] = None
+""")
+        for configured in (False, True):
+            if configured:
+                self.config.write_text(GAME)
+            before = snapshot(self.project)
+            self.assertIn('Python 3.11', self.install(failure=True, PYTHONPATH=str(self.base)))
+            self.assertEqual(snapshot(self.project), before)
+
+    def assert_selection(self, expected):
+        for view, manifest in ((CLAUDE, 'SKILLS'), (AGENTS, 'AGENTS_SKILLS')):
+            entries = (self.project / DOCS / manifest).read_text().splitlines()
+            self.assertEqual(entries, sorted(expected))
+            for name in expected:
+                self.assertTrue((self.project / view / name / 'SKILL.md').is_file())
+            if REVIEW not in expected:
+                self.assertFalse(os.path.lexists(self.project / view / REVIEW))
+
+    def test_group_selection(self):
+        for selection in (GAME, 'skills.groups = ["game-development", "game-development"]'):
+            self.config.write_text(selection)
+            self.check_install(CORE | {REVIEW})
+            self.assertEqual(self.config.read_text(), selection)
+
+    def test_remove_group(self):
+        self.legacy()
+        self.install()
+        self.assert_selection(CORE)
+        for remove_file in (False, True):
+            self.config.write_text(GAME)
+            self.install()
+            self.assert_selection(CORE | {REVIEW})
+            if remove_file:
+                self.config.unlink()
+            else:
+                self.config.write_text('skills.groups = []')
+            self.install()
+            self.assert_selection(CORE)
+            for view in (CLAUDE, AGENTS):
+                self.assertEqual((self.project / view / 'personal').read_text(), 'mine')
+
     def test_movable_offline_and_idempotent(self):
+        self.check_install(CORE)
+        self.config.write_text('skills.groups = []')
+        self.check_install(CORE)
+
+    def check_install(self, expected):
         for mode in ('link', 'copy', 'link'):
             self.install(mode=mode)
             before = snapshot(self.project)
@@ -54,7 +117,9 @@ class Installation(unittest.TestCase):
             self.assertEqual(before, snapshot(self.project))
             self.project = self.project.rename(self.base / (self.project.name + 'x'))
             root = self.project
-            for skill in (ROOT / 'skills').iterdir():
+            self.assert_selection(expected)
+            for name in expected:
+                skill = ROOT / 'skills' / name
                 for location in (CLAUDE, AGENTS):
                     installed = root / location / skill.name
                     self.assertTrue(installed.is_dir(), installed)
@@ -112,6 +177,54 @@ class Installation(unittest.TestCase):
             self.assertFalse(os.path.lexists(self.project / path / 'temporary'))
             self.assertEqual((self.project / path / 'personal').read_text(), 'mine')
 
+    def test_invalid_config_preserves_destination(self):
+        for upgrade in (False, True):
+            if upgrade:
+                self.config.write_text(GAME)
+                self.install()
+            for invalid in ('[', '', '[skills]', 'skills.groups = "game-development"',
+                            'skills.groups = [1]', 'skills.groups = ["unknown"]',
+                            'skills.groups = ["../write-tests"]', GAME + 'typo = true',
+                            'typo = true\n' + GAME, 'dangling', 'directory'):
+                with self.subTest(upgrade=upgrade, invalid=invalid):
+                    self.config.unlink(missing_ok=True)
+                    if invalid == 'dangling':
+                        self.config.symlink_to('missing')
+                    elif invalid == 'directory':
+                        self.config.mkdir()
+                    else:
+                        self.config.write_text(invalid)
+                    before = snapshot(self.project)
+                    self.assertIn(self.config.name, self.install(failure=True))
+                    self.assertEqual(snapshot(self.project), before)
+            self.config.rmdir()
+
+    def test_unreadable_config(self):
+        for upgrade in (False, True):
+            self.config.write_text(GAME)
+            if upgrade:
+                self.install()
+            before = snapshot(self.project)
+            self.config.chmod(0)
+            try:
+                if os.access(self.config, os.R_OK):
+                    self.skipTest('Installer user can read mode 000 files')
+                self.assertIn(self.config.name, self.install(failure=True))
+            finally:
+                self.config.chmod(0o600)
+            self.assertEqual(snapshot(self.project), before)
+
+    def test_optional_collision(self):
+        self.install()
+        self.config.write_text(GAME)
+        for view in (AGENTS, CLAUDE):
+            conflict = self.project / view / REVIEW
+            conflict.mkdir()
+            before = snapshot(self.project)
+            self.assertIn(str(conflict), self.install(failure=True))
+            self.assertEqual(snapshot(self.project), before)
+            conflict.rmdir()
+
     def test_unmanaged_collision(self):
         self.legacy()
         for path in (AGENTS, CLAUDE):
@@ -149,6 +262,8 @@ setattr(module, op, fail)
                 for mode in ('copy', 'link'):
                     shutil.rmtree(self.project)
                     self.project.mkdir()
+                    if op == 'docs' and mode == 'copy':
+                        self.config.write_text(GAME)
                     if legacy:
                         self.legacy()
                     before = snapshot(self.project)
